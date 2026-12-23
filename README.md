@@ -85,11 +85,11 @@ python -m venv .venv
 pip install -e .[dev]
 python -m mercado_al_dia.ingesta.descargar # baja los datos públicos y los registra con SHA-256
 python -m mercado_al_dia                   # tablero, minería y pronóstico (unos 40 s)
-python -m pytest -q                        # 72 pruebas sin internet (ver nota); pip install -e .[dev,dl] para no omitir N-BEATS
+python -m pytest -q                        # 74 pruebas sin internet (ver nota); pip install -e .[dev,dl] para no omitir N-BEATS
 ```
 
-**Pruebas.** Son 72. Con JAX instalado (`.[dev,dl]`): 71 pasan y 1 es un fallo esperado documentado (`xfail`). Sin JAX se omiten
-las 3 pruebas de N-BEATS (`could not import 'jax'`). En la CI, Linux instala JAX (71 pasan) y Windows no (68 pasan y 3 omitidas).
+**Pruebas.** Son 74 y con JAX instalado (`.[dev,dl]`) pasan todas. Sin JAX se omiten
+las 3 pruebas de N-BEATS (`could not import 'jax'`). En la CI, Linux instala JAX (74 pasan) y Windows no (71 pasan y 3 omitidas).
 
 **`data/raw/` y `data/procesado/` no vienen en el repositorio** (no se versionan: licencia del DANE y tamaño;
 D-006 y D-017). Se crean al ejecutar: `python -m mercado_al_dia.ingesta.descargar` baja los crudos a
@@ -144,7 +144,7 @@ models/registro/   selección, prueba y pronósticos de cada origen (v1.1)
 models/registro_antes/  registro de la v1.0, intacto (antes de las correcciones)
 models/model_cards/
 src/mercado_al_dia/  ingesta · sipsa (lector, panel) · analisis · modelos · mineria · pronostico · pagina · proceso
-tests/             72 pruebas: lector, panel, temporada, sin fuga, CQR, bootstrap, prueba única, minería y auditoría
+tests/             74 pruebas: lector, panel, temporada, sin fuga, CQR, bootstrap, prueba única, minería y auditoría
 ```
 
 ## Fuentes y licencia de datos

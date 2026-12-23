@@ -194,6 +194,14 @@ orden (versión 1.1.0, commit «Paso 2»), siguiendo lo que ya decían `docs/mod
 - El hallazgo 7 (saltos ×3 a través de huecos, solo de reporte) queda pendiente.
 - Las dudas sobre versiones de los datos y el horizonte efectivo siguen como limitaciones.
 
+## Cierre del hallazgo 7 (22-dic-2026, delegado por el autor)
+
+**D-031 · Los saltos ×3 a través de huecos se reportan aparte y el hallazgo 7 queda cerrado.** `saltos_extremos`
+sigue siendo entre meses consecutivos y `saltos_con_hueco` recoge los demás, con los meses de hueco. No se mezclan
+porque no dicen lo mismo: triplicar el precio en un mes es más raro que hacerlo después de varios meses sin dato. Una prueba
+comprueba que todo salto sale en una lista y solo en una; reemplaza al fallo esperado (`xfail`). El panel, los
+modelos y las cifras no cambian.
+
 ## Decisiones que necesita el autor
 
-1. **Publicar el repositorio en GitHub** (NowMarket) cuando lo considere listo. Aún no existe `.github/workflows/`: falta crear la integración continua.
+Ninguna pendiente. El repositorio se publicó con integración continua en Windows y Linux (`.github/workflows/pruebas.yml`).

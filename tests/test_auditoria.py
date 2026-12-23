@@ -231,14 +231,15 @@ def test_si_una_linea_base_es_la_mejor_se_despliega_la_linea_base(monkeypatch):
     assert ev.seleccionar(tabla, pred, ["ingenuo"], cfg)[1]["modelo"] == "ingenuo"
 
 
-# ------------------------------------------------------------------ hallazgo 7 (no está en las correcciones)
+# ------------------------------------------------------------------ hallazgo 7 (cerrado, D-031)
 
-@pytest.mark.xfail(strict=True, reason="Hallazgo 7 de la auditoría: pendiente, no forma parte de las "
-                                       "correcciones a–c. Al corregirlo, quitar esta marca.")
-def test_salto_extremo_a_traves_de_un_hueco_tambien_se_reporta():
-    regs = [_reg("Coliflor", 2400, dt.date(2017, 7, 1)), _reg("Coliflor", 650, dt.date(2017, 10, 1))]
+@pytest.mark.parametrize("mes_siguiente,lista", [(8, "saltos_extremos"), (9, "saltos_con_hueco"), (10, "saltos_con_hueco")])
+def test_todo_salto_extremo_se_reporta_en_una_sola_lista(mes_siguiente, lista):
+    """Con o sin hueco, un salto ×3 siempre sale en `calidad.json`, y nunca en las dos listas."""
+    regs = [_reg("Coliflor", 2400, dt.date(2017, 7, 1)), _reg("Coliflor", 650, dt.date(2017, mes_siguiente, 1))]
     _, cal = panel.construir(regs, _catalogo())
-    assert len(cal.saltos_extremos) == 1
+    otra = {"saltos_extremos": "saltos_con_hueco", "saltos_con_hueco": "saltos_extremos"}[lista]
+    assert len(getattr(cal, lista)) == 1 and getattr(cal, otra) == []
 
 
 # ------------------------------------------------------------------ A3: calidad.json (solo reporte, el panel no cambia)
@@ -248,8 +249,7 @@ def _fecha(a, m):
 
 
 def test_salto_con_hueco_se_reporta_aparte_sin_tocar_el_precio():
-    """El reporte nuevo vive en `saltos_con_hueco`; `saltos_extremos` (meses consecutivos) no cambia, y por eso
-    el fallo esperado del hallazgo 7 conserva su explicación."""
+    """El salto con hueco vive en `saltos_con_hueco`; `saltos_extremos` es solo entre meses consecutivos."""
     regs = [_reg("Coliflor", 2400, _fecha(2017, 7)), _reg("Coliflor", 650, _fecha(2017, 10))]
     precios, cal = panel.construir(regs, _catalogo())
     assert [p.precio for p in precios] == [2400, 650]

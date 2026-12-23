@@ -75,12 +75,11 @@ Python 3.10+, runs on Windows 11 with 8 GB RAM and no GPU.
 pip install -e .[dev]
 python -m mercado_al_dia.ingesta.descargar   # downloads public data and fingerprints it (SHA-256)
 python -m mercado_al_dia                     # dashboard, mining and forecasts (~40 s)
-python -m pytest -q                          # 72 tests, offline (see note below)
+python -m pytest -q                          # 74 tests, offline (see note below)
 ```
 
-**Tests.** There are 72. With JAX installed (`pip install -e .[dev,dl]`): 71 pass and 1 is a documented expected
-failure (`xfail`). Without JAX the 3 N-BEATS tests are skipped (`could not import 'jax'`). In CI, Linux installs
-JAX (71 pass) and Windows does not (68 pass, 3 skipped).
+**Tests.** There are 74 and all pass with JAX installed (`pip install -e .[dev,dl]`). Without JAX the 3 N-BEATS tests are skipped (`could not import 'jax'`). In CI, Linux installs
+JAX (74 pass) and Windows does not (71 pass, 3 skipped).
 
 `data/raw/` and `data/procesado/` are **not in the repository** (DANE licence and size; D-006 and D-017). Running
 the two commands above creates them; without them there is neither the dashboard nor the panel the models use.

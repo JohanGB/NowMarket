@@ -4,6 +4,8 @@
 
 ![tests](https://github.com/JohanGB/NowMarket/actions/workflows/pruebas.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB) ![License](https://img.shields.io/badge/license-MIT-green)
 
+[![The story of the project: what it is, how it works and where it got to](docs/historia.en.png)](https://johangb.github.io/en/projects/mercado-al-dia.html)
+
 **What is cheap this month at the market, how much will it cost next month, and what is worth
 waiting for?** NowMarket answers using wholesale prices from **SIPSA** (DANE's agricultural
 price and supply information system) for Bogotá and the Savannah, with Corabastos as reference.
